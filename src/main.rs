@@ -2,6 +2,7 @@
 
 mod app;
 mod browser;
+mod diagram;
 mod document;
 mod frame;
 mod instance;

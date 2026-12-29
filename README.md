@@ -3,6 +3,7 @@
 Rust 製の軽量タブ型 Markdown ビューア (Windows / Linux)。
 
 - GFM (GitHub Flavored Markdown) 対応: 見出し、表、タスクリスト、取り消し線、コードブロック、引用、リンク
+- Mermaid / PlantUML ダイアグラムの軽量ネイティブ描画 (フローチャート、シーケンス図、状態遷移図。WebView 不使用・図 / ソース切替対応)
 - サイドバーの見出しアウトライン (TOC) と同フォルダ内の Markdown ファイル一覧
 - 外部エディタでの保存に追従する自動再読込
 - ページ内検索 (`Ctrl+F`) とソース表示切替 (`Ctrl+U`)

@@ -7,6 +7,8 @@ use std::collections::HashMap;
 
 use pulldown_cmark::{Alignment as CmarkAlign, CodeBlockKind, Event, HeadingLevel, Options, Parser, Tag, TagEnd};
 
+use crate::diagram::{self, Diagram};
+
 #[derive(Clone, Debug, Default)]
 pub struct Document {
     pub blocks: Vec<Block>,
@@ -32,6 +34,7 @@ pub enum Block {
     Code {
         lang: String,
         code: String,
+        diagram: Option<Diagram>,
     },
     Quote(Vec<Block>),
     List {
@@ -85,7 +88,7 @@ impl Block {
             Block::Heading { spans, .. } | Block::Paragraph(spans) => {
                 spans_contain(spans, needle_lower)
             }
-            Block::Code { code, lang } => {
+            Block::Code { code, lang, .. } => {
                 code.to_lowercase().contains(needle_lower)
                     || lang.to_lowercase().contains(needle_lower)
             }
@@ -401,7 +404,12 @@ impl DocBuilder {
                     if code.ends_with('\n') {
                         code.pop();
                     }
-                    self.emit_block(Block::Code { lang, code });
+                    let diagram = diagram::parse(&lang, &code);
+                    self.emit_block(Block::Code {
+                        lang,
+                        code,
+                        diagram,
+                    });
                 }
             }
             TagEnd::List(_) => {

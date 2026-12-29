@@ -21,6 +21,7 @@ app (オーケストレーション: タブ、ショートカット、ドロッ�
  |-- ui        プレゼンテーション層 (egui 描画と入力)
  |-- document  アプリケーション層 (1 タブ = ファイル状態、再読込判定、パース済み AST)
  |-- markdown  コア層 (pulldown-cmark による GFM パース、AST、TOC、アンカー、検索)
+ |-- diagram   コア層 (Mermaid / PlantUML の軽量パーサと図モデル)
  |-- settings  独立モジュール (設定の永続化)
  |-- launch    独立モジュール (起動引数の解決)
  |-- instance  独立モジュール (単一インスタンス転送)
@@ -47,6 +48,7 @@ app (オーケストレーション: タブ、ショートカット、ドロッ�
 | `update.rs` | 最新 Release の確認、SHA-256 検証付きダウンロード、`Ver.Up` で始める更新。`app` だけが使う |
 | `settings.rs` | `Settings` の読み書き (`key = value`) |
 | `markdown.rs` | GFM パース、`Document` / `Block` / `Span` AST、見出し TOC、一意なアンカー生成、ブロック検索 |
+| `diagram.rs` | Mermaid (`flowchart` / `sequenceDiagram` / `stateDiagram`)・PlantUML (シーケンス図・状態遷移/フロー図) の依存ゼロパーサ |
 | `document.rs` | `TabDocument` (読込、メタデータ比較による自動再読込、相対リンク解決)、同フォルダの Markdown 一覧 |
 | `app.rs` | 全体状態、タブ管理、ショートカット、ファイルドロップ、自動再読込タイマー、リンク遷移 |
 | `ui/theme.rs` | Dark (Tokyo Night) / Light の `Palette` 定数と egui スタイル適用 |
@@ -56,6 +58,7 @@ app (オーケストレーション: タブ、ショートカット、ドロッ�
 | `ui/tabbar.rs` | カスタムタブバー (ウィンドウ移動、タブ並び替え、操作ボタン、ウィンドウ制御) |
 | `ui/sidebar.rs` | アウトライン (TOC) と同フォルダの Markdown 一覧 |
 | `ui/viewer.rs` | Markdown レンダラ、仮想スクロールのソース表示、検索バー、ウェルカム画面 |
+| `ui/diagram.rs` | `egui::Painter` による Mermaid / PlantUML のレイアウト計算とベクタ描画 |
 | `ui/settings_dialog.rs` | 設定ダイアログ |
 
 ## 4. データフロー

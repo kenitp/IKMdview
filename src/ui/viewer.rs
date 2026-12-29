@@ -6,6 +6,7 @@ use egui::{Align, Color32, CornerRadius, FontFamily, FontId, Margin, Sense, Stro
 use crate::document::TabDocument;
 use crate::markdown::{Block, ListItem, Span, TableAlign};
 
+use super::diagram;
 use super::theme::Palette;
 use super::widgets;
 
@@ -305,9 +306,20 @@ impl RenderCtx<'_> {
                 self.render_spans(ui, spans, self.base_size, self.p.text, false);
                 ui.add_space(8.0);
             }
-            Block::Code { lang, code } => {
+            Block::Code {
+                lang,
+                code,
+                diagram: parsed_diagram,
+            } => {
                 self.code_id_counter += 1;
                 let code_id = (block_idx, self.code_id_counter);
+                let toggle_id = egui::Id::new(("diagram_show_src", code_id));
+                let mut show_src = if parsed_diagram.is_some() {
+                    ui.data(|d| d.get_temp::<bool>(toggle_id).unwrap_or(false))
+                } else {
+                    true
+                };
+
                 let frame = egui::Frame::NONE
                     .fill(self.p.code_bg)
                     .stroke(Stroke::new(1.0, self.p.border))
@@ -329,18 +341,33 @@ impl RenderCtx<'_> {
                             if widgets::flat_button(ui, "コピー").clicked() {
                                 *self.action = Some(ViewerAction::CopyText(code.clone()));
                             }
+                            if parsed_diagram.is_some() {
+                                let label = if show_src { "図を表示" } else { "ソース" };
+                                if widgets::flat_button(ui, label).clicked() {
+                                    show_src = !show_src;
+                                    ui.data_mut(|d| d.insert_temp(toggle_id, show_src));
+                                }
+                            }
                         });
                     });
                     ui.add_space(2.0);
-                    egui::ScrollArea::horizontal()
-                        .id_salt(("code_hscroll", code_id))
-                        .show(ui, |ui| {
-                            let mono = FontId::new(
-                                (self.base_size * 0.88).max(10.0),
-                                FontFamily::Monospace,
-                            );
-                            ui.label(egui::RichText::new(code).font(mono).color(self.p.text));
-                        });
+                    if let Some(diag) = parsed_diagram.as_ref().filter(|_| !show_src) {
+                        egui::ScrollArea::horizontal()
+                            .id_salt(("diag_hscroll", code_id))
+                            .show(ui, |ui| {
+                                diagram::show(ui, self.p, diag, self.base_size);
+                            });
+                    } else {
+                        egui::ScrollArea::horizontal()
+                            .id_salt(("code_hscroll", code_id))
+                            .show(ui, |ui| {
+                                let mono = FontId::new(
+                                    (self.base_size * 0.88).max(10.0),
+                                    FontFamily::Monospace,
+                                );
+                                ui.label(egui::RichText::new(code).font(mono).color(self.p.text));
+                            });
+                    }
                 });
                 ui.add_space(10.0);
             }

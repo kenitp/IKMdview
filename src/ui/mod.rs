@@ -1,4 +1,5 @@
 pub mod chrome;
+pub mod diagram;
 pub mod fonts;
 pub mod settings_dialog;
 pub mod sidebar;
