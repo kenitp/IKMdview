@@ -14,3 +14,19 @@ Priority: optional
 Description: Lightweight Markdown viewer
  Fast, low-memory tabbed Markdown viewer with GFM support.
 
+Package: ikmdview
+Version: 0.2.0
+Architecture: amd64
+Maintainer: IkMdView <https://github.com/kenitp/IKMdview>
+Installed-Size: 8844
+Depends: libxcb1, libxkbcommon0, libxkbcommon-x11-0, libgl1
+Filename: pool/main/ikmdview_0.2.0_amd64.deb
+Size: 3586750
+MD5sum: 4c3dd0ec5bc7b1cab0409127b06364ab
+SHA1: 240cc3f2b125da3d782d719f6db2c567d6295c4a
+SHA256: c77512490e5a7bab9c8a5d08f9b2068bcd7bf25c78166d76ee97bd310ec9ded3
+Section: utils
+Priority: optional
+Description: Lightweight Markdown viewer
+ Fast, low-memory tabbed Markdown viewer with GFM support.
+
