@@ -1,0 +1,26 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: IkMdView
+Label: IkMdView
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Description: IkMdView apt repository
+Date: Tue, 29 Dec 2026 07:08:57 +0000
+MD5Sum:
+ fb9776d7e66e41a7dfc0578e6aadc194      547 main/binary-amd64/Packages
+ 71429da46cdfafa1851f2588174e9ed5      405 main/binary-amd64/Packages.gz
+ a162401548b4a1b83c8f61ee64f53c4a       85 main/binary-amd64/Release
+SHA256:
+ 2c1dad386fa6b042024a8555f83686d67a7f9749812cde25d272327b7039c853      547 main/binary-amd64/Packages
+ d37bf52a7dd2654f6b23a979f8c1d344fef89b95a4084b013a2212f4ce3a873e      405 main/binary-amd64/Packages.gz
+ 1dfa1794467ce03171ce1ce724c4b46a0816e369659b20e6b242ee058436b535       85 main/binary-amd64/Release
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQQvzz4kJ2aQ9JRlTMOfiDdCa2gMngUCazNciQAKCRCfiDdCa2gM
+ng3kAQC5JCfB6bd0cxAelXrhD8lvD+i1/afI0UJaSVH511w8eQD+KKSVXSikPjnE
+eWcUY/Dwo3qJxADLZFBIIQBRokftwwk=
+=17A5
+-----END PGP SIGNATURE-----

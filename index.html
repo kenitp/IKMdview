@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>IkMdView apt</title>
+</head>
+<body>
+  <h1>IkMdView apt repository</h1>
+  <pre>
+sudo mkdir -p /etc/apt/keyrings
+sudo curl -fsSL -o /etc/apt/keyrings/ikmdview.gpg \
+  https://kenitp.github.io/IKMdview/ikmdview.gpg
+echo "deb [signed-by=/etc/apt/keyrings/ikmdview.gpg] https://kenitp.github.io/IKMdview stable main" \
+  | sudo tee /etc/apt/sources.list.d/ikmdview.list
+sudo apt update
+sudo apt install ikmdview
+  </pre>
+</body>
+</html>
